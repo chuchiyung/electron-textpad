@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Textpad</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div id="toolbar">
+            <div class="toolbar-group">
+                <button id="new-btn" title="New File (Ctrl+N)">New</button>
+                <button id="open-btn" title="Open File (Ctrl+O)">Open</button>
+                <button id="save-btn" title="Save File (Ctrl+S)">Save</button>
+                <button id="save-as-btn" title="Save As (Ctrl+Shift+S)">Save As</button>
+            </div>
+            <div class="toolbar-group">
+                <button id="find-btn" title="Find (Ctrl+F)">Find</button>
+                <button id="replace-btn" title="Replace (Ctrl+H)">Replace</button>
+            </div>
+        </div>
+
+        <div id="editor-container">
+            <textarea
+                id="text-editor"
+                placeholder="Start typing..."
+                spellcheck="false"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+            ></textarea>
+        </div>
+
+        <div id="status-bar">
+            <span id="file-info">Untitled</span>
+            <div class="status-right">
+                <span id="cursor-position">Line 1, Col 1</span>
+                <span id="char-count">0 characters</span>
+            </div>
+        </div>
+
+        <!-- Find/Replace Dialog -->
+        <div id="find-dialog" class="dialog hidden">
+            <div class="dialog-content">
+                <div class="dialog-header">
+                    <h3 id="dialog-title">Find</h3>
+                    <button id="close-dialog" class="close-btn">&times;</button>
+                </div>
+                <div class="dialog-body">
+                    <input type="text" id="find-input" placeholder="Find">
+                    <input type="text" id="replace-input" placeholder="Replace" class="hidden">
+                    <div class="dialog-options">
+                        <label><input type="checkbox" id="case-sensitive"> Case sensitive</label>
+                        <label><input type="checkbox" id="whole-word"> Whole word</label>
+                    </div>
+                    <div class="dialog-buttons">
+                        <button id="find-next-btn">Find Next</button>
+                        <button id="find-prev-btn">Find Previous</button>
+                        <button id="replace-btn-dialog" class="hidden">Replace</button>
+                        <button id="replace-all-btn" class="hidden">Replace All</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
